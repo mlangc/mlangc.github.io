@@ -2,7 +2,7 @@
 layout: post
 title:  "more-log4j2-2.2.0 has been released"
 categories: "Java log4j2 Logging"
-excerpt: "Reworked throttling and a hardened AsyncHttpAppender released as part of more-log4j2-2.2.0"
+excerpt: "Reworked throttling and a hardened AsyncHttpAppender released as part of more-log4j2-2.2.0."
 ---
 
 I have spent quite some time hardening more-log4j2 after doing an extensive review of the entire code-base
