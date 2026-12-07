@@ -17,7 +17,6 @@ with Claude Fable 5.2 and Opus 5.5. Here is what changes with [more-log4j2-2.2.0
     Here is a 
     [JMH comparison](https://github.com/mlangc/more-log4j2/blob/687e099191a9a232edd6e19991da26bfa65cc5c1/core/src/test/java/com/github/mlangc/more/log4j2/filters/ThrottlingVsBurstFilterBenchmark.java#L45-L45)
     of the two, using [JMH Visualizer](https://github.com/mlangc/jmh-visualizer):
-
     ![Bar chart of ThrottlingVsBurstFilterBenchmark in JMH Visualizer: throttlingFilterTopLevel reaches 93,490,970 ops/s, burstFilterTopLevel 70,418,501 ops/s](/assets/img/2026-12-05-throttling-vs-burst-filter-benchmark-chart.png)
 * Fixes in the [AsyncHttpAppender](https://github.com/mlangc/more-log4j2#Async-HttpAppender):
   * There is no longer a tiny chance of events being stuck in the internal buffer of the appender under very special
