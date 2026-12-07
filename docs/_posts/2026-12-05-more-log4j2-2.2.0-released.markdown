@@ -3,6 +3,7 @@ layout: post
 title:  "more-log4j2-2.2.0 has been released"
 categories: "Java log4j2 Logging"
 excerpt: "Reworked throttling and a hardened AsyncHttpAppender released as part of more-log4j2-2.2.0."
+image: /assets/img/2026-12-05-throttling-vs-burst-filter-benchmark.png
 ---
 
 I have spent quite some time hardening more-log4j2 after doing an extensive review of the entire code-base
@@ -13,6 +14,11 @@ with Claude Fable 5.2 and Opus 5.5. Here is what changes with [more-log4j2-2.2.0
     additional logs through. The new implementation is 100% exact and still significantly more lightweight than the
     [BurstFilter](https://logging.apache.org/log4j/2.x/manual/filters.html#BurstFilter) shipped with log4j2:
     `ThrottlingFilter` encodes its state in a single atomic long and doesn't allocate any objects.
+    Here is a 
+    [JMH comparison](https://github.com/mlangc/more-log4j2/blob/687e099191a9a232edd6e19991da26bfa65cc5c1/core/src/test/java/com/github/mlangc/more/log4j2/filters/ThrottlingVsBurstFilterBenchmark.java#L45-L45)
+    of the two, using [JMH Visualizer](https://github.com/mlangc/jmh-visualizer):
+
+    ![Bar chart of ThrottlingVsBurstFilterBenchmark in JMH Visualizer: throttlingFilterTopLevel reaches 93,490,970 ops/s, burstFilterTopLevel 70,418,501 ops/s](/assets/img/2026-12-05-throttling-vs-burst-filter-benchmark-chart.png)
 * Fixes in the [AsyncHttpAppender](https://github.com/mlangc/more-log4j2#Async-HttpAppender):
   * There is no longer a tiny chance of events being stuck in the internal buffer of the appender under very special
     conditions.
