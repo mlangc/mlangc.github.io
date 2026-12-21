@@ -33,5 +33,11 @@ gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 
 gem "openssl"
 
+# Post-build checks of the generated site (see .github/workflows/pages.yml).
+# Kept out of the default group so a plain `bundle install --without test` stays possible.
+group :test do
+  gem "html-proofer", "~> 5.0"
+end
+
 # Webrick is no longer bundled with Ruby 3.0+ and is needed by `jekyll serve`.
 gem "webrick", "~> 1.9"

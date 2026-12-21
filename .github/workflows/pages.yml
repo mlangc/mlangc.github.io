@@ -47,9 +47,17 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Build with Jekyll
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        # --strict_front_matter: a post with broken YAML front matter otherwise
+        # only logs an error, exits 0 and is deployed without its layout.
+        run: bundle exec jekyll build --strict_front_matter --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+
+      # Fails the job (and therefore blocks the deploy) if the generated site is
+      # visibly broken: missing pages, rendered Liquid errors, dead internal
+      # links or images. External URLs are deliberately not checked.
+      - name: Check generated site
+        run: bash ../.github/scripts/check-site.sh _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
