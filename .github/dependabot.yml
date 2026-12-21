@@ -5,6 +5,9 @@ updates:
     directory: /docs
     schedule:
       interval: weekly
+      day: monday
+      time: "03:13"
+      timezone: UTC
     groups:
       bundler:
         patterns:
@@ -15,6 +18,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "03:13"
+      timezone: UTC
     groups:
       actions:
         patterns:
